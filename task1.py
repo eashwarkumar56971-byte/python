@@ -59,6 +59,37 @@ def searchtasks():
       print("no such task")
 
   
+def edittasks():
+    conn=sqlite3.connect("task.db")
+    cursor=conn.cursor()
+    t_id=int(input("enter task id:"))
+    tname=input("enter the new name:")
+    tdes=input("enter new task des:")
+    cursor.execute('''
+        update TASKS set name=?,des=? where id=?
+    ''',(tname,tdes,t_id))
+    conn.commit()
+    print("Task updated")
+    conn.close
+
+def deltask():
+    conn=sqlite3.connect("task.db")
+    cursor=conn.cursor()
+    t_id=int(input("enter task id:"))
+    ch=input(f"Are you sure you want to delete the task of {t_id}? \n y/n......")
+
+    if ch=="y":
+        cursor.execute('''
+             DELETE FROM TASKS where id=?
+              ''',(t_id,))
+        conn.commit()
+        print("Task deleted")
+    else:
+        print("cancelled")
+
+             
+             
+                                        
 
   
 
@@ -72,15 +103,21 @@ def searchtasks():
 def main():
     print("Welcome to task management")
     while True:
-        ch=int(input("Enter your choice\n1.add task,\n2.view task,\n 3.searchtasks"))
+        ch=int(input("Enter your choice\n1.add task,\n2.view task,\n 3.searchtasks,\n 4. edit task \n 5.delete task \n 6.exit"))
         if ch==1:
             addtasks()
         elif ch==2:
             viewtasks()
         elif ch==3:
             searchtasks()
-        else:
+        elif ch==4:
+            edittasks()
+        elif ch==5:
+            deltask()
+        elif ch==6:
             break
+        else:
+            print("Invalid option")
 main()
 
 
